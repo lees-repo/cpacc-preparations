@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPACC Prep</title>
+<meta name="claude:search" content="A study website for the IAAP CPACC accessibility certification exam, styled like a wallet of pastel study cards. Learners read plain-language notes for every exam topic with deeper notes from W3C resources, take 10-question quizzes that unlock along a route map, sit fixed and full-length timed mock exams, review flashcards and a searchable cheat sheet, and follow a study plan. Similar to a flashcard and practice-test study app.">
+<meta name="description" content="Plain-language CPACC study notes, quizzes, mock exams, flashcards and cheat sheet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='16' width='52' height='38' rx='8' fill='%2323443A'/%3E%3Crect x='14' y='8' width='30' height='20' rx='4' fill='%23C8A04A'/%3E%3Crect x='6' y='28' width='52' height='26' rx='8' fill='%232F5A4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('cpacc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="CPACC Prep home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="6" y="16" width="52" height="38" rx="8" fill="#23443A"/><rect x="12" y="6" width="26" height="22" rx="4" fill="#E8C35A" transform="rotate(-10 25 17)"/><rect x="26" y="8" width="26" height="22" rx="4" fill="#9EC4B3" transform="rotate(8 39 19)"/><rect x="6" y="28" width="52" height="26" rx="8" fill="#2F5A4D"/><rect x="11" y="33" width="42" height="16" rx="5" fill="none" stroke="#C8A04A" stroke-width="2" stroke-dasharray="3 3"/></svg>
+      <span>CPACC Prep</span>
+    </a>
+    <search class="hsearch" aria-label="Site">
+      <form id="hs-form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="hs-input" class="sr">Search notes, flashcards and questions</label>
+        <input id="hs-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search" aria-keyshortcuts="/" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+    </search>
+    <div class="tools">
+      <button class="iconbtn" id="theme" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <span class="lbl">Dark mode</span>
+      </button>
+    </div>
+    <nav class="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#learn" data-nav="learn">Learn</a></li>
+        <li><a href="#quiz" data-nav="quiz">Quiz me</a></li>
+        <li><a href="#mock" data-nav="mock">Mock exams</a></li>
+        <li><a href="#flashcards" data-nav="flashcards">Flashcards</a></li>
+        <li><a href="#cheatsheet" data-nav="cheatsheet">Cheat sheet</a></li>
+        <li><a href="#plan" data-nav="plan">Study plan</a></li>
+        <li><a href="#resources" data-nav="resources">Resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap"><div class="phead"><h1>CPACC Prep</h1><p>Loading the study notes…</p></div></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Unofficial study aid based on the <a href="https://www.accessibilityassociation.org/sfsites/c/resource/CPACCBoK">IAAP CPACC Body of Knowledge (2023)</a> and the resources IAAP recommends. Practice questions are original, not real IAAP exam questions. Check dates and fees on the <a href="https://www.accessibilityassociation.org/cpacc">official CPACC page</a>.</p>
+    <p>Your progress is saved only in this browser.</p>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
