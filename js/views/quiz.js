@@ -14,7 +14,7 @@ export function renderQuizList() {
     ${crumbs([['Home', '#home'], ['Quiz me']])}
     <div class="phead">
       <h1>Quiz me</h1>
-      <p class="intro">${BANK.length} multiple-choice questions written in the style of IAAP’s public sample questions: short real-life situations, four options, one best answer. Each topic has ${count(TOPICS[0].id)} questions and every attempt draws ${PER} of them in a new order. Score ${PASS} or more to pass; along each domain line, passing a station opens the next.</p>
+      <p class="intro">${BANK.length} multiple-choice questions written in the style of IAAP’s public sample questions: four options, one best answer. Some test facts; others describe a real-life situation and ask which idea it matches, like the questions people find hardest on the real exam. Each topic has ${count(TOPICS[0].id)} questions and every attempt draws ${PER}, always including at least 4 situations. Score ${PASS} or more to pass; along each domain line, passing a station opens the next.</p>
     </div>
     <p class="flabel" id="dfl">Domain</p>
     <div class="chips" role="group" aria-labelledby="dfl">
@@ -59,7 +59,10 @@ export function renderQuiz(id) {
       <div class="btn-row"><a class="btn" href="#quiz">Back to Quiz me</a><a class="btn ghost" href="#learn-${tp.id}">Read the notes</a></div></div></div>`;
     return tp.title + ' quiz';
   }
-  const qs = shuffle(BANK.filter(q => q.t === id)).slice(0, PER).map(prepare);
+  // Each attempt mixes at least 4 situation questions with recall questions.
+  const pool = BANK.filter(q => q.t === id);
+  const sit = shuffle(pool.filter(q => q.s)).slice(0, 4);
+  const qs = shuffle([...sit, ...shuffle(pool.filter(q => !sit.includes(q))).slice(0, PER - sit.length)]).map(prepare);
   main().innerHTML = `<div class="wrap qbox">${head}
     <div class="phead"><p class="dtag ${d.cls}">${d.short} · ${tp.code}</p><h1>${esc(tp.title)} quiz</h1></div>
     <div id="qarea"></div>

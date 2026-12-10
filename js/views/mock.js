@@ -12,8 +12,8 @@ function fixed(k) {
   const mix = { 1: 20, 2: 20, 3: 10 };
   return DOMAINS.flatMap(d => seeded(byDomain(d.id), 2027 + d.id).slice(k * mix[d.id], (k + 1) * mix[d.id]));
 }
-function random(mix) {
-  return DOMAINS.flatMap(d => shuffle(byDomain(d.id)).slice(0, mix[d.id] || 0));
+function random(mix, sitOnly) {
+  return DOMAINS.flatMap(d => shuffle(byDomain(d.id).filter(q => !sitOnly || q.s)).slice(0, mix[d.id] || 0));
 }
 
 export const MOCKS = [
@@ -22,6 +22,7 @@ export const MOCKS = [
   { id: '3', name: 'Mock exam 3', n: 50, mins: 60, kind: 'Fixed paper', desc: 'A third fixed paper, again with all-new questions.', pick: () => fixed(2) },
   { id: '4', name: 'Mock exam 4', n: 50, mins: 60, kind: 'Fixed paper', desc: 'The fourth fixed paper. Save it for your final week.', pick: () => fixed(3) },
   { id: 'full', name: 'Full exam simulation', n: 100, mins: 120, kind: 'Random, full length', desc: '100 questions in 2 hours, weighted 40 / 40 / 20 exactly like the real exam. Practise your stamina.', pick: () => random({ 1: 40, 2: 40, 3: 20 }) },
+  { id: 'situations', name: 'Situation practice', n: 40, mins: 48, kind: 'Random, situations only', desc: 'Only scenario questions: read a real-life situation and choose which model, principle, law or tool it matches. Weighted 16 / 16 / 8.', pick: () => random({ 1: 16, 2: 16, 3: 8 }, true) },
   { id: 'laws', name: 'Domain 3 drill', n: 30, mins: 36, kind: 'Random, one domain', desc: '30 questions on standards, laws and management only, for the area that needs the most memorising.', pick: () => random({ 3: 30 }) },
   { id: 'custom', hidden: true, name: 'Custom mock exam', n: 0, mins: 0, kind: 'Your settings', desc: '', pick: () => customPick() },
   { id: 'quick', name: 'Quick mixed test', n: 20, mins: 24, kind: 'Random, short', desc: '20 random questions from every topic. Good for a bus ride or a hostel evening.', pick: () => random({ 1: 8, 2: 8, 3: 4 }) }
