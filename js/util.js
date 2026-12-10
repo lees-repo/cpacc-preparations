@@ -12,7 +12,7 @@ export function shuffle(arr) {
 // Turn a question into a shuffled form with the index of the right answer.
 export function prepare(q) {
   const order = shuffle(q.o.map((_, i) => i));
-  return { ...q, opts: order.map(i => q.o[i]), right: order.indexOf(0) };
+  return { ...q, order, opts: order.map(i => q.o[i]), right: order.indexOf(0) };
 }
 
 export const main = () => document.getElementById('main');

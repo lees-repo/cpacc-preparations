@@ -335,11 +335,11 @@ ${trap(['“Case by case… disproportionate burden” → <strong>reasonable ac
 <h2>Sector laws (3D)</h2>
 ${t([
  ['USA', 'CVAA (2010)', '<strong>Communications and video</strong>: updates 1980s–90s laws for digital, broadband and mobile'],
- ['USA', 'Air Carrier Access Act', '<strong>Air travel</strong>: bans discrimination; all US airlines and foreign airlines flying to or from the US'],
- ['USA', 'Air Carrier Access Amendments Act (2017)', 'Aircraft must be designed accessible; airlines must buy accessible aircraft'],
+ ['USA', 'Air Carrier Access Act (1986)', '<strong>Air travel</strong>: bans discrimination; all US airlines and foreign airlines flying to or from the US'],
+ ['USA', 'Air Carrier Access Amendments Act (2017 bill)', 'Would have required aircraft designed for accessibility and stronger enforcement. <strong>Introduced but never passed</strong>; some measures went into the FAA Reauthorization Act of 2018. The BoK includes it to show where the law is heading.'],
  ['EU', 'Audiovisual Media Services Directive (2010/13/EU)', '<strong>TV and on-demand</strong>: continuously and progressively more accessible; accessible <strong>emergency information</strong>; action plans encouraged'],
  ['EU', 'European Electronic Communications Code (2018/1972)', '<strong>Telecoms</strong>: accessible contract summaries and service info, accessible emergency and child helplines, affordable equipment'],
- ['EU', 'eIDAS Regulation', '<strong>Electronic ID and trust services</strong>, e.g. electronic signatures, must be accessible']
+ ['EU', 'eIDAS Regulation (2014)', '<strong>Electronic ID and trust services</strong>, e.g. electronic signatures, must be accessible']
 ], ['Where', 'Law', 'Sector and point'])}
 <h2>Procurement laws (3D)</h2>
 <ul>

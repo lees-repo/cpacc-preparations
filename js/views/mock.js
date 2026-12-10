@@ -23,9 +23,21 @@ export const MOCKS = [
   { id: '4', name: 'Mock exam 4', n: 50, mins: 60, kind: 'Fixed paper', desc: 'The fourth fixed paper. Save it for your final week.', pick: () => fixed(3) },
   { id: 'full', name: 'Full exam simulation', n: 100, mins: 120, kind: 'Random, full length', desc: '100 questions in 2 hours, weighted 40 / 40 / 20 exactly like the real exam. Practise your stamina.', pick: () => random({ 1: 40, 2: 40, 3: 20 }) },
   { id: 'laws', name: 'Domain 3 drill', n: 30, mins: 36, kind: 'Random, one domain', desc: '30 questions on standards, laws and management only, for the area that needs the most memorising.', pick: () => random({ 3: 30 }) },
+  { id: 'custom', hidden: true, name: 'Custom mock exam', n: 0, mins: 0, kind: 'Your settings', desc: '', pick: () => customPick() },
   { id: 'quick', name: 'Quick mixed test', n: 20, mins: 24, kind: 'Random, short', desc: '20 random questions from every topic. Good for a bus ride or a hostel evening.', pick: () => random({ 1: 8, 2: 8, 3: 4 }) }
 ];
 let tick = null;
+const custom = { n: 40, dom: 0 };
+function customPick() {
+  if (custom.dom) return random({ [custom.dom]: custom.n });
+  const n1 = Math.round(custom.n * .4), n2 = Math.round(custom.n * .4);
+  return random({ 1: n1, 2: n2, 3: custom.n - n1 - n2 });
+}
+function syncCustom() {
+  const m = MOCKS.find(x => x.id === 'custom');
+  const dname = custom.dom ? DOMAINS.find(d => d.id === custom.dom).short + ' only' : 'weighted 40 / 40 / 20';
+  m.n = custom.n; m.mins = Math.round(custom.n * 1.2); m.desc = `${custom.n} questions, ${dname}.`;
+}
 
 export function renderMockList() {
   clearInterval(tick);
@@ -38,7 +50,7 @@ export function renderMockList() {
       <p class="intro">The real exam gives 120 minutes for 100 questions, about 1.2 minutes each; every mock keeps that pace. Answers stay hidden until you submit, you can flag questions to revisit, and you get a score for each domain. Aim for 80% or more before your exam date.</p>
     </div>
     <h2>Choose a mock exam</h2>
-    <ul class="tiles">${MOCKS.map(m => {
+    <ul class="tiles">${MOCKS.filter(m => !m.hidden).map(m => {
       const best = store.best('mock-' + m.id);
       return `<li><div class="tile">
         <h3>${esc(m.name)}</h3>
@@ -48,12 +60,34 @@ export function renderMockList() {
         <div class="btn-row"><a class="btn" href="#mock-${m.id}">Start<span class="sr"> ${esc(m.name)}</span></a></div>
       </div></li>`;
     }).join('')}</ul>
+    <h2 id="cb-h">Build your own</h2>
+    <form class="panel" id="cb" aria-labelledby="cb-h">
+      <p class="muted" style="margin-top:0">Choose how many questions and which domain. The time limit follows the exam pace of 1.2 minutes a question.</p>
+      <div class="btn-row" style="margin-top:0;align-items:end">
+        <p style="margin:0"><label for="cb-n" class="flabel" style="display:block;margin:0 0 .3rem">Questions</label>
+          <select id="cb-n" class="field" style="min-height:44px;font:inherit;padding:0 .6rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)">${[10, 20, 30, 40, 50, 60, 80, 100].map(n => `<option${n === custom.n ? ' selected' : ''}>${n}</option>`).join('')}</select></p>
+        <p style="margin:0"><label for="cb-d" class="flabel" style="display:block;margin:0 0 .3rem">Domain</label>
+          <select id="cb-d" style="min-height:44px;font:inherit;padding:0 .6rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)"><option value="0">All, weighted like the exam</option>${DOMAINS.map(d => `<option value="${d.id}"${custom.dom === d.id ? ' selected' : ''}>${d.short} only</option>`).join('')}</select></p>
+        <button class="btn" type="submit">Set up this exam</button>
+      </div>
+    </form>
+    <p><a href="#history">See every past attempt in your history</a> and review the questions again.</p>
     ${hist.length ? `<h2>Recent attempts</h2><div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Date</th><th scope="col">Exam</th><th scope="col">Score</th></tr></thead><tbody>${hist.map(h => `<tr><td data-l="Date">${esc(h.date)}</td><td data-l="Exam">${esc(h.name || 'Mock exam')}</td><td data-l="Score"><strong>${h.pct}%</strong> (${h.score}/${h.total})</td></tr>`).join('')}</tbody></table></div>` : ''}
   </div>`;
+  document.getElementById('cb').addEventListener('submit', e => {
+    e.preventDefault();
+    custom.n = +document.getElementById('cb-n').value;
+    custom.dom = +document.getElementById('cb-d').value;
+    const pool = custom.dom ? BANK.filter(q => dOf(q) === custom.dom).length : BANK.length;
+    custom.n = Math.min(custom.n, pool);
+    syncCustom();
+    location.hash = 'mock-custom';
+  });
   return 'Mock exams';
 }
 
 export function renderMock(id) {
+  if (id === 'custom') syncCustom();
   clearInterval(tick);
   const m = MOCKS.find(x => x.id === id);
   main().innerHTML = `<div class="wrap qbox" id="mockroot">
@@ -72,7 +106,7 @@ export function renderMock(id) {
 
 function start(m, mins) {
   const qs = shuffle(m.pick()).map(q => ({ ...prepare(q), d: dOf(q) }));
-  const st = { i: 0, picks: Array(qs.length).fill(null), flags: Array(qs.length).fill(false), left: mins * 60 };
+  const st = { i: 0, picks: Array(qs.length).fill(null), flags: Array(qs.length).fill(false), strikes: qs.map(() => []), left: mins * 60 };
   const root = document.getElementById('mockroot');
   const answered = () => st.picks.filter(p => p != null).length;
   root.innerHTML = `
@@ -102,8 +136,14 @@ function start(m, mins) {
     const q = qs[st.i];
     pos();
     area.innerHTML = `<fieldset><legend id="qlegend" tabindex="-1"><span class="sr">Question ${st.i + 1}. </span>${esc(q.q)}</legend>
-      <div class="opts">${q.opts.map((o, k) => `<label class="opt"><input type="radio" name="ans" value="${k}" ${st.picks[st.i] === k ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+      <div class="opts">${q.opts.map((o, k) => { const x = st.strikes[st.i].includes(k); return `<div class="optrow"><label class="opt${x ? ' struck' : ''}"><input type="radio" name="ans" value="${k}" ${st.picks[st.i] === k ? 'checked' : ''}><span>${esc(o)}</span></label><button type="button" class="xbtn" data-x="${k}" aria-pressed="${x}" aria-label="Cross out: ${esc(o)}">${x ? 'Undo' : 'Cross out'}</button></div>`; }).join('')}</div></fieldset>
+      <p class="muted" style="font-size:.93rem">“Cross out” works like the strike-out tool in the real exam: it marks options you have ruled out.</p>`;
     area.querySelectorAll('input[name=ans]').forEach(r => r.addEventListener('change', () => { st.picks[st.i] = +r.value; grid(); pos(); }));
+    area.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.x, a = st.strikes[st.i];
+      st.strikes[st.i] = a.includes(k) ? a.filter(v => v !== k) : [...a, k];
+      draw(); area.querySelector(`[data-x="${k}"]`).focus();
+    }));
     const fl = document.getElementById('flag');
     fl.setAttribute('aria-pressed', String(st.flags[st.i]));
     fl.textContent = st.flags[st.i] ? 'Flagged for review' : 'Flag for review';
@@ -152,9 +192,12 @@ function start(m, mins) {
 
   function finish(timeUp) {
     clearInterval(tick);
+    qs.forEach((q, k) => { if (st.picks[k] != null) store.record(q.id, st.picks[k] === q.right); });
     const score = qs.reduce((n, q, k) => n + (st.picks[k] === q.right ? 1 : 0), 0);
     const pct = Math.round(score / qs.length * 100);
     store.setBest('mock-' + m.id, pct);
+    const att = { id: Date.now(), kind: 'Mock exam', name: m.name, when: Date.now(), score, total: qs.length, mins, used: mins ? mins * 60 - Math.max(st.left, 0) : null, items: qs.map((q, k) => [q.id, q.order, st.picks[k], st.flags[k] ? 1 : 0]) };
+    store.addAttempt(att);
     store.addMock({ date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }), name: m.name, score, total: qs.length, pct });
     const byD = DOMAINS.map(d => {
       const ks = qs.map((q, k) => k).filter(k => qs[k].d === d.id);
@@ -172,6 +215,7 @@ function start(m, mins) {
       <h1 tabindex="-1" id="rh" style="margin:1rem 0 .5rem">${esc(m.name)} result</h1>
       ${timeUp ? '<p class="fb no"><strong>Time is up.</strong> Your answers were submitted automatically.</p>' : ''}
       <p class="score">${pct}%</p>
+      <p class="muted">Saved to your <a href="#attempt-${att.id}">history</a>, where you can review every question again later.</p>
       <p>${score} of ${qs.length} correct. ${pct >= 80 ? 'You are at the target level.' : 'The target is 80%.'}${byD.length > 1 ? ` Your weakest domain this time: <strong>${weakest.d.short}</strong>.` : ''}</p>
       ${byD.length > 1 ? `<h2>By domain</h2><div class="bars">${byD.map(x => `<div class="bar" style="--c:${x.d.color}"><span><span class="dtag ${x.d.cls}">${x.d.short}</span> (${x.s}/${x.n})</span><span class="tr" aria-hidden="true"><i style="width:${x.p}%"></i></span><b>${x.p}%</b></div>`).join('')}</div>` : ''}
       ${byT.length ? `<h2>Topics to revise first</h2><ul>${byT.map(x => `<li><a href="#learn-${x.tp.id}">${esc(x.tp.title)}</a>: ${x.wrong} wrong of ${x.n}</li>`).join('')}</ul>` : ''}

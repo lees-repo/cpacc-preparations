@@ -60,14 +60,39 @@ export function renderQuiz(id) {
     return tp.title + ' quiz';
   }
   const qs = shuffle(BANK.filter(q => q.t === id)).slice(0, PER).map(prepare);
-  const st = { i: 0, picks: [], checked: false };
-
   main().innerHTML = `<div class="wrap qbox">${head}
     <div class="phead"><p class="dtag ${d.cls}">${d.short} · ${tp.code}</p><h1>${esc(tp.title)} quiz</h1></div>
     <div id="qarea"></div>
     <div id="fb" class="fb" role="status" aria-live="polite"></div>
     <div class="btn-row" id="qbtns"></div>
   </div>`;
+  run(qs, { id, tp, again: () => renderQuiz(id) });
+  return tp.title + ' quiz';
+}
+
+// Review questions answered wrongly anywhere on the site.
+export function renderMistakes() {
+  const ids = store.missed();
+  const head = crumbs([['Home', '#home'], ['Drills', '#drills'], ['Mistake review']]);
+  if (!ids.length) {
+    main().innerHTML = `<div class="wrap qbox">${head}<div class="phead"><h1>Mistake review</h1>
+      <p class="intro">No mistakes saved yet. Every question you get wrong in a quiz or mock exam lands here, and leaves once you answer it correctly.</p>
+      <div class="btn-row"><a class="btn" href="#quiz">Take a quiz</a><a class="btn ghost" href="#mock">Take a mock exam</a></div></div></div>`;
+    return 'Mistake review';
+  }
+  const qs = shuffle(BANK.filter(q => ids.includes(q.id))).slice(0, 20).map(prepare);
+  main().innerHTML = `<div class="wrap qbox">${head}
+    <div class="phead"><h1>Mistake review</h1><p class="intro">${ids.length} question${ids.length === 1 ? '' : 's'} you got wrong before. This round has ${qs.length}. Answer one correctly and it leaves the queue.</p></div>
+    <div id="qarea"></div>
+    <div id="fb" class="fb" role="status" aria-live="polite"></div>
+    <div class="btn-row" id="qbtns"></div>
+  </div>`;
+  run(qs, { again: () => renderMistakes() });
+  return 'Mistake review';
+}
+
+function run(qs, opt) {
+  const st = { i: 0, picks: [], checked: false };
   const area = document.getElementById('qarea'), fb = document.getElementById('fb'), btns = document.getElementById('qbtns');
 
   function show() {
@@ -90,6 +115,7 @@ export function renderQuiz(id) {
       if (!sel) { fb.className = 'fb no'; fb.innerHTML = '<strong>Choose an answer first.</strong>'; return; }
       const q = qs[st.i], pick = +sel.value, ok = pick === q.right;
       st.picks[st.i] = pick; st.checked = true;
+      store.record(q.id, ok);
       area.querySelectorAll('input[name=ans]').forEach(r => { r.disabled = true; });
       const rl = document.getElementById('o' + q.right);
       rl.classList.add('right'); rl.querySelector('.mark').textContent = 'Correct answer';
@@ -104,31 +130,36 @@ export function renderQuiz(id) {
 
   function results() {
     const score = qs.reduce((n, q, k) => n + (st.picks[k] === q.right ? 1 : 0), 0);
-    store.setBest(id, score);
-    const ok = score >= PASS;
-    const line = TOPICS.filter(t => t.d === tp.d);
-    const nextT = line[line.indexOf(tp) + 1];
+    const tp = opt.tp;
+    if (tp) store.setBest(opt.id, score);
+    const att = { id: Date.now(), kind: tp ? 'Quiz' : 'Mistake review', name: tp ? tp.title : 'Mistake review', when: Date.now(), score, total: qs.length, items: qs.map((q, k) => [q.id, q.order, st.picks[k] ?? null]) };
+    store.addAttempt(att);
+    const ok = score >= Math.ceil(qs.length * PASS / 10);
+    const line = tp ? TOPICS.filter(t => t.d === tp.d) : [];
+    const nextT = tp ? line[line.indexOf(tp) + 1] : null;
     fb.className = 'fb'; fb.innerHTML = '';
     area.innerHTML = `
       <h2 id="res" tabindex="-1" style="margin-top:0">Your score</h2>
-      <p class="score">${score}/10</p>
-      <p>${ok ? `<strong>Passed.</strong> ${nextT ? `“${esc(nextT.title)}” is now open.` : 'You have finished this domain line.'}` : `You need ${PASS} to pass. Re-read the notes for the questions you missed, then try again; you will get a new mix of questions.`}</p>
+      <p class="score">${score}/${qs.length}</p>
+      <p>${!tp ? `${store.missed().length} question${store.missed().length === 1 ? '' : 's'} left in your mistakes queue.` : ok ? `<strong>Passed.</strong> ${nextT ? `“${esc(nextT.title)}” is now open.` : 'You have finished this domain line.'}` : `You need ${PASS} to pass. Re-read the notes for the questions you missed, then try again; you will get a new mix of questions.`}</p>
+      <p class="muted">Saved to your <a href="#attempt-${att.id}">history</a>, so you can review this attempt again later.</p>
       <h3>Review</h3>
       <ol class="review">${qs.map((q, k) => {
         const good = st.picks[k] === q.right;
+        const qt = TOPICS.find(t => t.id === q.t);
         return `<li><p class="q">${esc(q.q)}</p>
+          ${tp ? '' : `<p class="muted">Topic: <a href="#learn-${qt.id}">${esc(qt.title)}</a></p>`}
           <p><span class="${good ? 'good' : 'bad'}">${good ? 'Correct' : 'Wrong'}</span> · Your answer: ${esc(q.opts[st.picks[k]])}${good ? '' : `<br>Correct answer: <strong>${esc(q.opts[q.right])}</strong>`}</p>
           <p class="muted">${esc(q.e)}</p></li>`;
       }).join('')}</ol>`;
     btns.innerHTML = `<button class="btn" type="button" id="again">Try again</button>
-      ${ok && nextT ? `<a class="btn ghost" href="#learn-${nextT.id}">Next topic: ${esc(nextT.title)}</a>` : `<a class="btn ghost" href="#learn-${tp.id}">Re-read the notes</a>`}
-      <a class="btn ghost" href="#quiz">All quizzes</a>`;
+      ${!tp ? '' : ok && nextT ? `<a class="btn ghost" href="#learn-${nextT.id}">Next topic: ${esc(nextT.title)}</a>` : `<a class="btn ghost" href="#learn-${tp.id}">Re-read the notes</a>`}
+      <a class="btn ghost" href="${tp ? '#quiz' : '#drills'}">${tp ? 'All quizzes' : 'All drills'}</a>`;
     document.getElementById('again').addEventListener('click', () => {
-      renderQuiz(id); const h = main().querySelector('h1'); h.setAttribute('tabindex', '-1'); h.focus();
+      opt.again(); const h = main().querySelector('h1'); h.setAttribute('tabindex', '-1'); h.focus();
     });
     document.getElementById('res').focus();
   }
 
   show();
-  return tp.title + ' quiz';
 }

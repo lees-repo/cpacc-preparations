@@ -21,6 +21,10 @@ const R = [
     ['100 Days of A11y: CPACC study blog', 'https://100daysofa11y.com/cpacc/', 'Amy Carney’s 19 posts, especially the two laws posts and organisational management.'],
     ['CPACC Quizlet flashcards', 'https://quizlet.com/492496278/cpacc-exam-flash-cards/', 'A second set of flashcards from another learner.'],
     ['CPACC Jeopardy review game', 'https://jeopardylabs.com/play/cpacc-final-review-3', 'A fun final review across laws, UD, AT, ICT and UDL.'],
+    ['ChelseA11y CPACC study notes', 'https://chelsea11y.com/cpacc/index.html', 'Over 50,000 words of notes by a learner who scored 775/800, plus a flashcard game, a statistics game and a full legislation list.'],
+    ['CPACC Exam Prep (cpaccexam.com)', 'https://cpaccexam.com/', 'Free 10-question sample and study-guide articles; full mock exams and analytics are paid. Check its fee figures against IAAP’s page, which may be newer.'],
+    ['CPACC Quiz App (a11yconsultant.com)', 'https://a11yconsultant.com/', 'Free domain quizzes, about 230 questions; sign-up optional.'],
+    ['100 Days of A11y', 'https://100daysofa11y.com/', 'Amy Carney’s journals for both CPACC and WAS, plus FAQs on study time and exam order.'],
     ['WAG handouts and recordings (Georgia Tech)', 'https://www.amacusg.gatech.edu/wag/Handouts_and_Recordings', 'Web accessibility group handouts on development topics.']
   ]]
 ];
@@ -37,6 +41,10 @@ export function renderResources() {
       <li>Learn the ideas, not just the words; the exam rewords things. A matrix of laws (name, year, region, purpose) helps.</li>
       <li>Universal design, UDL, laws, statistics and organisational management are the areas people most often find hard.</li>
       <li>Review all your answers before submitting, but don’t keep changing answers on a hunch.</li>
+      <li>Use the BoK as your main source and other notes alongside it, not instead of it; some courses include older material that no longer matches the BoK.</li>
+      <li>Read the BoK’s linked sources yourself. Many links are broken, but most can be found through the Internet Archive’s Wayback Machine.</li>
+      <li>Test yourself with each BoK “recommended study task”: could you answer a tricky multiple-choice question about it?</li>
+      <li>Expect some questions to feel ambiguous, with more than one defensible answer. Practise choosing the best one and explaining why.</li>
     </ul>
   </div>`;
   return 'Resources';

@@ -3,7 +3,11 @@ import { main } from './util.js';
 import { renderHome } from './views/home.js';
 import { renderPlan } from './views/plan.js';
 import { renderLearn, renderLearnIndex } from './views/learn.js';
-import { renderQuizList, renderQuiz } from './views/quiz.js';
+import { renderQuizList, renderQuiz, renderMistakes } from './views/quiz.js';
+import { renderDrills, renderLaws, renderNumbers } from './views/drills.js';
+import { renderExamDay } from './views/examday.js';
+import { renderStats } from './views/stats.js';
+import { renderHistory, renderAttempt } from './views/history.js';
 import { renderCards } from './views/cards.js';
 import { renderSheet } from './views/sheet.js';
 import { renderMockList, renderMock, MOCKS } from './views/mock.js';
@@ -28,6 +32,14 @@ function resolve(hash) {
   if (h === 'flashcards') return { nav: 'flashcards', run: renderCards };
   if (h === 'cheatsheet') return { nav: 'cheatsheet', run: renderSheet };
   if (h === 'resources') return { nav: 'resources', run: renderResources };
+  if (h === 'drills') return { nav: 'drills', run: renderDrills };
+  if (h === 'laws') return { nav: 'drills', run: renderLaws };
+  if (h === 'numbers') return { nav: 'drills', run: renderNumbers };
+  if (h === 'mistakes') return { nav: 'drills', run: renderMistakes };
+  if (h === 'examday') return { nav: 'examday', run: renderExamDay };
+  if (h === 'progress') return { nav: 'progress', run: renderStats };
+  if (h === 'history') return { nav: 'history', run: renderHistory };
+  if (/^attempt-\d+$/.test(h)) return { nav: 'history', run: () => renderAttempt(h.slice(8)) };
   if (h === 'search') return { nav: '', run: () => renderSearch(lastQuery) };
   return null;
 }

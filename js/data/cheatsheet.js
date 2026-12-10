@@ -7,6 +7,7 @@ export const YEARS = [
   ['1975', 'UN Declaration on the Rights of Disabled Persons', 3],
   ['1977', 'George Engel’s biopsychosocial model', 1],
   ['1981', 'African Charter on Human and Peoples’ Rights', 3],
+  ['1986', 'US Air Carrier Access Act', 3],
   ['1990', 'Americans with Disabilities Act (ADA)', 3],
   ['1997', '7 Principles of Universal Design (NC State, Ronald Mace)', 2],
   ['1999', 'Inter-American Convention (Guatemala): first regional binding disability treaty', 3],
@@ -17,12 +18,13 @@ export const YEARS = [
   ['2009', 'EU Charter becomes binding (Treaty of Lisbon)', 3],
   ['2010', 'UK Equality Act; US CVAA; EU AVMSD (2010/13/EU)', 3],
   ['2013', 'Marrakesh Treaty', 3],
-  ['2014', 'EU Public Procurement Directive 2014/24/EU', 3],
+  ['2014', 'EU Public Procurement Directive 2014/24/EU; eIDAS Regulation', 3],
   ['2016', 'EU Web Accessibility Directive 2016/2102', 3],
-  ['2017', 'US Air Carrier Access Amendments Act', 3],
+  ['2017', 'US Air Carrier Access Amendments Act introduced (bill, never passed)', 3],
   ['2018', 'African Disability Rights Protocol; European Electronic Communications Code', 3],
   ['2019', 'European Accessibility Act adopted; WAD applies (Sept); EN 17161 Design for All', 3],
-  ['2025', 'European Accessibility Act rules apply', 3]
+  ['2023', 'WCAG 2.2 published (October)', 2],
+  ['2025', 'European Accessibility Act rules apply (28 June)', 3]
 ];
 
 export const NUMBERS = [
@@ -53,6 +55,14 @@ export const NUMBERS = [
   ['16–25 per second', 'Flash rate most likely to trigger seizures', 1],
   ['3 per second', 'WCAG flash limit', 2],
   ['284 million', 'Anxiety disorders (2017), the most common', 1],
+  ['2.5–7%', 'National rates of anxiety disorders', 1],
+  ['19 million', 'People with bipolar disorder', 1],
+  ['2 million US · 250,000 Great Britain', 'People with aphasia', 1],
+  ['0.47–0.76%', 'Selective mutism', 1],
+  ['2–3 in 10', 'People with ADHD who have the inattentive type only', 1],
+  ['70–80%', 'People with reading difficulties who likely have dyslexia', 1],
+  ['90%', 'People with vision impairment living in low-income settings', 1],
+  ['1 in 10,000', 'Blue-yellow colour deficiency (fewer than)', 1],
   ['1 in 300', 'Schizophrenia', 1],
   ['10–15%', 'People with disabilities who have complex needs', 1],
   ['4 / 13', 'WCAG principles / guidelines', 2],

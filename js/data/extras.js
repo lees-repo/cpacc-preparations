@@ -15,7 +15,20 @@ models: `
 <li><strong>Disability rights slogan:</strong> “Nothing about us without us”: people with disabilities must be involved in decisions and design that affect them. It reflects the social and rights-based view.</li>
 <li><strong>Medical vs social in one line:</strong> the medical model asks “What is wrong with the person?”; the social model asks “What is wrong with the environment?”</li>
 </ul>
-${src([D100('https://100daysofa11y.com/2019/11/08/theoretical-models-of-disability/'), ['Derek Mei: Full CPACC study guide', 'https://www.youtube.com/watch?v=a01vcZMTJqU']])}`,
+
+<h3>Impairment vs disability</h3>
+<p>Many sources separate <strong>impairment</strong> (a difference in the body or mind, which may have a biological cause) from <strong>disability</strong> (what happens when that person meets inaccessible structures and attitudes). The social model is built on this split. In practice, the medical and social models are two ends of a spectrum: medical leads to <strong>segregated, specialised</strong> solutions; social leads to <strong>integrated, mainstream</strong> ones.</p>
+<h3>Other model names you may meet</h3>
+<p>Outside the BoK, writers use many more model names. Most fit under one of the seven:</p>
+${t([
+ ['Medical', 'Biomedical; Expert or professional (professionals decide, disabled people are passive); Sick role'],
+ ['Social', 'Human rights model (law as the basis for change); Social adapted; Relational; Diversity'],
+ ['Social identity', 'Minority model (disability as a minority group, like race or gender); Affirmation model (disability identity as positive)'],
+ ['Functional solutions', 'Market or consumer model (disabled people as customers); Empowering model'],
+ ['Charity and older views', 'Religious or moral model (disability as punishment or personal failing); Tragedy model']
+], ['Main model', 'Related names'])}
+<p>The <strong>human rights model</strong> is the one behind the CRPD. The shift from medical to social thinking happened alongside <strong>deinstitutionalisation</strong>: moving people out of institutions and into the community.</p>
+${src([D100('https://100daysofa11y.com/2019/11/08/theoretical-models-of-disability/'), ['Derek Mei: Full CPACC study guide', 'https://www.youtube.com/watch?v=a01vcZMTJqU'], ['ChelseA11y: Models of disability', 'https://chelsea11y.com/cpacc/1a.html']])}`,
 
 senses: `
 <h3>Eye conditions you may see in answer options</h3>
@@ -113,6 +126,8 @@ ${t([
 ], ['Tool', 'What it does', 'Main users'])}
 <h3>Schizophrenia symptoms</h3>
 <p><strong>Positive</strong> symptoms are added experiences (hallucinations, delusions); <strong>negative</strong> symptoms are things taken away (low motivation, flat mood, withdrawal). Anxiety disorders also include PTSD and OCD.</p>
+
+<p><strong>Not all epilepsy is photosensitive.</strong> Only about 3% of people with epilepsy have seizures triggered by flashing light, but the 3-flashes rule protects all of them.</p>
 ${src([['W3C: Presentation tools', 'https://www.w3.org/WAI/people-use-web/tools-techniques/presentation/'], D100('https://100daysofa11y.com/2019/11/19/types-of-disabilities-part-2/')])}`,
 
 'stats-etiquette': `
@@ -181,6 +196,13 @@ ${t([
 <li>Small keypads ≈ motor disabilities: both struggle with text entry.</li>
 <li>Bright sunlight or limited screens ≈ colour-blind users: both miss colour-only information.</li>
 </ul>
+
+<h3>WCAG 2.2 at a glance</h3>
+<ul>
+<li>Published <strong>October 2023</strong>; added <strong>9 new success criteria</strong>, such as Focus Not Obscured, Dragging Movements, Target Size (Minimum, 24 by 24 CSS pixels), Consistent Help, Redundant Entry and Accessible Authentication.</li>
+<li>Three conformance levels: <strong>A</strong> (minimum), <strong>AA</strong> (the level most laws require), <strong>AAA</strong> (highest; not required for whole sites).</li>
+<li>The CPACC tests WCAG <strong>structure</strong> (principles, guidelines, levels), not how to code or test each criterion.</li>
+</ul>
 ${src([['W3C: Essential Components', 'https://www.w3.org/WAI/fundamentals/components/'], ['W3C: Shared experiences', 'https://www.w3.org/WAI/standards-guidelines/shared-experiences/']])}`,
 
 'ud-principles': `
@@ -217,7 +239,16 @@ ${src([['CPACC Jeopardy review', 'https://jeopardylabs.com/play/cpacc-final-revi
 <li>The <strong>US signed the CRPD in 2009 but has not ratified it</strong>.</li>
 <li><strong>Marrakesh Treaty:</strong> adopted 2013 in Morocco; came into force in 2016. The US joined in 2019.</li>
 </ul>
-${src([D100('https://100daysofa11y.com/2019/12/17/the-many-laws-of-accessibility-part-1-conventions-treaties/')])}`,
+
+<h3>More regional instruments</h3>
+${t([
+ ['1988', 'Council of Europe', 'Additional Protocol to the European Social Charter: expands its rights'],
+ ['1996', 'Council of Europe', 'Revised European Social Charter: updates and expands the 1961 Charter'],
+ ['2004', 'League of Arab States', 'Arab Charter on Human Rights: names disability; Article 40 covers accessibility, education, health and community life'],
+ ['2012', 'ASEAN', 'ASEAN Human Rights Declaration: names persons with disabilities among vulnerable groups'],
+ ['2012', 'UN ESCAP (Asia-Pacific)', 'Incheon Strategy “Make the Right Real”: 10 goals to put the CRPD into practice; accessibility is one goal']
+], ['Year', 'Body', 'Instrument'])}
+${src([D100('https://100daysofa11y.com/2019/12/17/the-many-laws-of-accessibility-part-1-conventions-treaties/'), ['ChelseA11y: All legislation', 'https://chelsea11y.com/cpacc/legislation.html']])}`,
 
 national: `
 <p><strong>Three kinds of law</strong> help you sort any country’s rules:</p>
@@ -255,7 +286,28 @@ ${t([
  ['Korea', 'Act on the Prohibition of Discrimination Against Persons with Disabilities']
 ], ['Country', 'Laws to know'])}
 <p>Most countries’ web standards are WCAG-based, often at Level AA. Learn <strong>who must comply</strong> (government only, or private sector too).</p>
-${src([D100('https://100daysofa11y.com/2019/12/18/the-many-laws-of-accessibility-part-2-laws-regulations/')])}`,
+
+<h3>Six kinds of accessibility legislation</h3>
+${t([
+ ['Reasonable accommodation', 'Individual, case-by-case adjustments', 'EU Employment Equality Directive'],
+ ['Universal accessibility', 'Requirements apply to everyone in advance', 'Section 508'],
+ ['Anti-discrimination', 'Bans unequal treatment', 'ADA, UK Equality Act'],
+ ['Procurement', 'Buy only accessible goods and services', 'EU Procurement Directive, US FAR'],
+ ['Domain-specific', 'One sector, such as air travel or TV', 'ACAA, AVMSD, CVAA'],
+ ['Technical standards', 'How to measure accessibility (a standard, not a law)', 'EN 301 549, WCAG']
+], ['Kind', 'Meaning', 'Example'])}
+<h3>More national laws</h3>
+${t([
+ ['2000', 'Cyprus', 'Persons with Disabilities Act: similar in approach to the ADA'],
+ ['2000', 'Sweden', '“From Patient to Citizen” national action plan, which led to later anti-discrimination and accessibility laws'],
+ ['2005', 'Japan', 'Services and Supports for Persons with Disabilities Act: funds support services'],
+ ['2007', 'Korea', 'Act on the Prohibition of Discrimination Against Persons with Disabilities and Remedy Against Infringement of Their Rights: based on reasonable accommodation'],
+ ['2013', 'Japan', 'Act on the Elimination of Discrimination against Persons with Disabilities, passed to ratify the CRPD'],
+ ['2018', 'UK', 'Public Sector Bodies Accessibility Regulations: public sector websites and apps, WCAG 2.1 AA'],
+ ['2019', 'Canada', 'Accessible Canada Act: federal law covering federally regulated sectors']
+], ['Year', 'Country', 'Law'])}
+<p><strong>ODA vs AODA:</strong> the 2001 ODA covered the public sector and had <strong>little enforcement power</strong>. The 2005 AODA covers <strong>public and private sectors</strong> and has <strong>enforcement power</strong>. India’s RPwD Act 2016 replaced an earlier 1995 law, implements the CRPD and makes humiliating a person with a disability an offence.</p>
+${src([D100('https://100daysofa11y.com/2019/12/18/the-many-laws-of-accessibility-part-2-laws-regulations/'), ['ChelseA11y: All legislation', 'https://chelsea11y.com/cpacc/legislation.html'], ['CPACC Exam Prep study guide', 'https://cpaccexam.com/blog/cpacc-study-guide-2026']])}`,
 
 'ict-laws': `
 <ul>
@@ -263,6 +315,13 @@ ${src([D100('https://100daysofa11y.com/2019/12/18/the-many-laws-of-accessibility
 <li>Before the WAD, <strong>EN 301 549</strong> was first published (2014) for <strong>public procurement of ICT</strong> in Europe.</li>
 <li><strong>Section 508</strong> also affects companies that sell to the US federal government, because agencies must buy accessible products.</li>
 <li><strong>VPAT</strong> (Voluntary Product Accessibility Template): a vendor’s document reporting how a product meets standards; the completed report is an <strong>ACR</strong> (Accessibility Conformance Report). Always verify it.</li>
+</ul>
+
+<ul>
+<li><strong>European Accessibility Act</strong> requirements apply from <strong>28 June 2025</strong>.</li>
+<li><strong>Air Carrier Access Act</strong> (1986) is the law; the <strong>Air Carrier Access Amendments Act</strong> (2017) was a bill that <strong>never passed</strong>.</li>
+<li>Most laws point to <strong>WCAG 2.x Level AA</strong> as the technical benchmark.</li>
+<li>For every law, know four things: <strong>region</strong>, <strong>public or private sector</strong>, <strong>which standard</strong> it uses, and what makes it different.</li>
 </ul>
 ${src([D100('https://100daysofa11y.com/2019/12/18/the-many-laws-of-accessibility-part-2-laws-regulations/')])}`,
 
